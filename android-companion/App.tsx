@@ -223,11 +223,12 @@ export default function App() {
       cluster={createSolanaDevnet()}
       identity={{
         name: 'Seeker ShipCheck',
-        // Production identity home: this repo's root, served by GitHub
-        // Pages (index.html + .well-known/assetlinks.json + favicon.png at
-        // the repository root). The assetlinks file binds this origin to
-        // the release signing certificate fingerprint.
-        uri: 'https://ss1738.github.io/seeker-shipcheck/',
+        // Production identity home: www.caledren.com, served by GitHub
+        // Pages from this repo's root (index.html + .well-known/
+        // assetlinks.json + favicon.png). The assetlinks file binds this
+        // origin to the release signing certificate fingerprint. DNS:
+        // www CNAME -> ss1738.github.io (see site/README.md).
+        uri: 'https://www.caledren.com/',
         // MWA identity icons are relative to `uri` (wallets resolve them
         // against it). Measured 2026-12-20: an absolute icon URL made the
         // Mock Wallet answer authorize with an instant error and close the

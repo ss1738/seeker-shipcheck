@@ -1,49 +1,64 @@
 # Seeker ShipCheck identity site (hosting notes)
 
-GitHub Pages serves this repo's **root** directory at
-`https://ss1738.github.io/seeker-shipcheck/`, which is the Mobile Wallet
-Adapter identity origin declared in `../android-companion/App.tsx`
-(`uri` above, `icon: 'favicon.png'` relative to it).
+Production identity origin: **https://www.caledren.com/** (declared in
+`../android-companion/App.tsx`; `icon: 'favicon.png'` resolves against
+it). GitHub Pages serves this repo's root at that origin via the
+custom domain in the repo-root `CNAME` file (`www.caledren.com`).
 
-The live hosting files therefore live at the repository root:
+The apex `caledren.com` is intentionally untouched: it continues to
+serve the Caledren site on Vercel. Only `www` carries ShipCheck.
+
+Live hosting files (repository root):
 
 - `index.html` — minimal project page at the origin root.
 - `favicon.png` — identity icon (64×64, same artwork as the app icon).
-- `.well-known/assetlinks.json` — Digital Asset Links binding this origin
-  to Android app `io.shipcheck.companion` signed with SHA-256 fingerprint
+- `.well-known/assetlinks.json` — Digital Asset Links binding this
+  origin to Android app `io.shipcheck.companion` signed with SHA-256
+  fingerprint
   `83:85:A6:6D:B6:B3:A5:F1:43:5D:DD:4D:AA:AA:79:0A:C5:FF:A4:38:6C:95:B9:03:84:39:6D:A1:DF:65:D5:5F`
   (the project release keystore; see `../android-companion/README.md` /
   "Release signing"). If the keystore is ever regenerated, update this
-  fingerprint in the root `.well-known/assetlinks.json` — wallet
-  verification compares it against the installed app's signing
-  certificate.
+  fingerprint — wallet verification compares it against the installed
+  app's signing certificate.
+- `.nojekyll` — required: without it, Pages' Jekyll processing silently
+  excludes the `.well-known` dot-directory (measured: assetlinks 404
+  while `/` served 200).
+- `CNAME` — `www.caledren.com` (Pages custom domain).
 
 This `site/` folder is documentation only; edit the root files above.
+
+## DNS (Cloudflare, one-time)
+
+`caledren.com` DNS lives in Cloudflare (measured NS:
+`samara`/`jermaine.ns.cloudflare.com`). For `www`:
+
+- Type **CNAME**, name `www`, target `ss1738.github.io`.
+- Replace the existing `www` A record (76.76.21.21 / Vercel) — a name
+  cannot hold both CNAME and A records.
+- Proxy status **DNS only** (grey cloud): Pages custom domains misbehave
+  behind Cloudflare's proxy (certificate/redirect loops).
+
+Until that flip, `dig +short www.caledren.com` still shows the Vercel
+address and the custom domain serves nothing; after it, the CNAME
+resolves to GitHub Pages and TLS is issued automatically. The
+`ss1738.github.io/seeker-shipcheck/` URL then redirects to
+`https://www.caledren.com/`.
 
 ## Verify hosting
 
 ```bash
-curl https://ss1738.github.io/seeker-shipcheck/.well-known/assetlinks.json
+curl https://www.caledren.com/.well-known/assetlinks.json
 ```
 
-returns the JSON described above (measured HTTP 200,
-`content-type: application/json`), and `/` serves `index.html`.
+should return the JSON above (HTTP 200, `application/json`), and a
+wallet authorize screen for `io.shipcheck.companion` should no longer
+report "Verification failed" for this identity.
 
-Measured caveat (2026-12-20): the Mock MWA Wallet's authorize screen
-still reports "Verification failed" for this identity even with the file
-live, a validated emulator network, and both apps' state cleared
-(`pm clear`). INFERRED cause: the mock wallet fetches
-`assetlinks.json` at the **domain root**
-(`https://ss1738.github.io/.well-known/assetlinks.json`), which a
-project-Pages site under `/seeker-shipcheck/` cannot serve. Fix options
-if wallet-side verification display matters: point a custom domain at
-this Pages site and update `identity.uri` in `../android-companion/App.tsx`,
-or place the same `assetlinks.json` at the root of the
-`ss1738.github.io` user-site repo. Connect/authorize/sign flows work
-regardless (the mock treats failed verification as advisory). Real Seed
-Vault verification behavior on this hosting shape is unmeasured.
-
-Pages source: branch `main`, path `/` (repository root). If the repo is
-ever moved to a custom domain, update `identity.uri`/`icon` in
-`App.tsx` to match (keep `icon` relative) and serve the same three root
-files at the new origin root.
+Measured history: on the earlier project-Pages URL
+(`ss1738.github.io/seeker-shipcheck/`) the file served HTTP 200 at that
+path, yet the Mock MWA Wallet still reported "Verification failed" —
+consistent with the wallet fetching assetlinks at the origin root,
+which a project site under `/seeker-shipcheck/` cannot satisfy. Serving
+from the custom-domain root (`www.caledren.com/.well-known/...`) is the
+fix for that fetch pattern. Real Seed Vault verification on this shape
+remains to be measured on device.

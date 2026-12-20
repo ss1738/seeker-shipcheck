@@ -80,7 +80,7 @@ Measured local build/run notes (workspace toolchain under the repo-root
   real Seed Vault Ed25519 signing still needs a physical Seeker.
 
 The MWA app identity in `App.tsx` is
-`https://ss1738.github.io/seeker-shipcheck/` with a relative
+`https://www.caledren.com/` with a relative
 `icon: 'favicon.png'` (MWA icons resolve against `uri`; an absolute icon
 URL was measured to make the Mock Wallet error-close the authorize
 session). The site files — `index.html`, `favicon.png`, and
