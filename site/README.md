@@ -26,9 +26,22 @@ This `site/` folder is documentation only; edit the root files above.
 curl https://ss1738.github.io/seeker-shipcheck/.well-known/assetlinks.json
 ```
 
-should return the JSON described above, and a wallet authorize screen for
-`io.shipcheck.companion` should no longer report "Verification failed"
-for this identity.
+returns the JSON described above (measured HTTP 200,
+`content-type: application/json`), and `/` serves `index.html`.
+
+Measured caveat (2026-12-20): the Mock MWA Wallet's authorize screen
+still reports "Verification failed" for this identity even with the file
+live, a validated emulator network, and both apps' state cleared
+(`pm clear`). INFERRED cause: the mock wallet fetches
+`assetlinks.json` at the **domain root**
+(`https://ss1738.github.io/.well-known/assetlinks.json`), which a
+project-Pages site under `/seeker-shipcheck/` cannot serve. Fix options
+if wallet-side verification display matters: point a custom domain at
+this Pages site and update `identity.uri` in `../android-companion/App.tsx`,
+or place the same `assetlinks.json` at the root of the
+`ss1738.github.io` user-site repo. Connect/authorize/sign flows work
+regardless (the mock treats failed verification as advisory). Real Seed
+Vault verification behavior on this hosting shape is unmeasured.
 
 Pages source: branch `main`, path `/` (repository root). If the repo is
 ever moved to a custom domain, update `identity.uri`/`icon` in
