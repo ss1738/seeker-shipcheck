@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Seeker ShipCheck",
+    "slug": "seeker-shipcheck-companion",
+    "scheme": "shipcheck",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "io.shipcheck.companion",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0B3D2B",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

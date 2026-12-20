@@ -1,0 +1,10 @@
+node_modules/
+.toolchains/
+release-signing/
+*.keystore
+key.properties
+dist-export/
+.expo/
+.DS_Store
+*.log
+coverage/

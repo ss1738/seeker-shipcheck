@@ -1,0 +1,27 @@
+{
+  "name": "seeker-shipcheck",
+  "version": "0.1.0",
+  "description": "Seeker-specific pre-submission checks that complement the official solana-mobile release check: MWA association wiring, public-env credential leaks, client-side SGT entitlement anti-patterns, SIWS payload completeness, manifest hardening, APK structure, and store icon size.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "seeker-shipcheck": "./bin/shipcheck.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo:good": "node bin/shipcheck.mjs examples/good-app",
+    "demo:bad": "node bin/shipcheck.mjs examples/bad-app",
+    "demo:companion": "node bin/shipcheck.mjs android-companion"
+  },
+  "keywords": [
+    "solana-mobile",
+    "seeker",
+    "mobile-wallet-adapter",
+    "dapp-store",
+    "pre-submission",
+    "security-scan"
+  ]
+}

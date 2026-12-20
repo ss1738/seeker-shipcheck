@@ -1,0 +1,8 @@
+{
+  "name": "good-seeker-app",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@wallet-ui/react-native-kit": "^0.1.0"
+  }
+}

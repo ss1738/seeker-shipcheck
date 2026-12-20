@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Bad Seeker App",
+    "slug": "bad-seeker-app",
+    "version": "1.0.0",
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "com.anonymous.badseekerapp",
+      "versionCode": 0
+    }
+  }
+}

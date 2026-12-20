@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seeker ShipCheck</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; margin: 2rem auto; max-width: 42rem; padding: 0 1rem; color: #10251e; }
+    h1 { color: #0B3D2B; }
+    code { background: #eef4f1; padding: 0.1em 0.35em; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Seeker ShipCheck</h1>
+  <p>
+    Pre-submission checks for Seeker dApps: a zero-dependency CLI scanner plus an
+    Android companion that runs the identical checks on-device and can sign the
+    report digest through Mobile Wallet Adapter (Seed Vault on Seeker).
+    Static heuristics only — always also run the official
+    <code>solana-mobile release check</code> and test on device.
+  </p>
+  <p>
+    This site is the Mobile Wallet Adapter identity home for the Android app
+    <code>io.shipcheck.companion</code>; the Digital Asset Links file at
+    <code>/.well-known/assetlinks.json</code> binds this origin to the app's
+    release signing certificate.
+  </p>
+</body>
+</html>

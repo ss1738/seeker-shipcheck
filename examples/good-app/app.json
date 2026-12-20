@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Good Seeker App",
+    "slug": "good-seeker-app",
+    "version": "1.0.0",
+    "scheme": "goodseekerapp",
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "io.shipcheck.goodapp",
+      "versionCode": 1
+    }
+  }
+}
